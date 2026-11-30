@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traço Futuro Studio — Carreiras | Fugindo do óbvio, desenhando o futuro.</title>
+  <meta name="description" content="Carreiras no Traço Futuro Studio. Fugindo do óbvio, desenhando o futuro. Confira nossas vagas abertas em Design Gráfico, Branding, UI/UX, Motion e Direção de Arte." />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Space Grotesk (Display) & Plus Jakarta Sans / Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Configuração Customizada do Tailwind -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#09090B',
+              surface: '#121216',
+              card: '#18181D',
+              border: '#27272F',
+              lime: '#D4FF33',
+              violet: '#8B5CF6',
+              cyan: '#22D3EE',
+              coral: '#FB7185'
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'spin-slow': 'spin 18s linear infinite',
+            'marquee': 'marquee 28s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px) rotate(2deg)' },
+            },
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos base e micro-interações de estúdio de design */
+    body {
+      background-color: #09090B;
+      color: #F4F4F5;
+      overflow-x: hidden;
+    }
+
+    /* Grade arquitetônica sutil de fundo */
+    .bg-studio-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Gradiente de texto expressivo */
+    .text-gradient-lime {
+      background: linear-gradient(135deg, #D4FF33 0%, #22D3EE 60%, #A78BFA 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Efeito Bento Card Hover */
+    .bento-card {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 255, 51, 0.45);
+      box-shadow: 0 20px 40px -20px rgba(212, 255, 51, 0.15);
+    }
+
+    /* Barra de rolagem personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272F;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4FF33;
+    }
+  </style>
+</head>
+<body class="bg-studio-grid antialiased selection:bg-studio-lime selection:text-black">
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="fixed top-0 inset-x-0 z-40 backdrop-blur-xl bg-studio-bg/80 border-b border-studio-border/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Logotipo Vetorial Exclusivo -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-studio-lime text-black flex items-center justify-center font-display font-bold text-xl transition-transform duration-300 group-hover:rotate-6">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20L20 4" />
+            <path d="M12 4H20V12" />
+            <circle cx="7" cy="7" r="2.5" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-lg tracking-tight text-white leading-none">
+            TRAÇO<span class="text-studio-lime">FUTURO</span>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-zinc-400 mt-1">Design Studio</span>
+        </div>
+      </a>
+
+      <!-- Menu Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+        <a href="#sobre" class="hover:text-studio-lime transition-colors">Sobre o Estúdio</a>
+        <a href="#cultura" class="hover:text-studio-lime transition-colors">Cultura & Benefícios</a>
+        <a href="#vagas" class="hover:text-studio-lime transition-colors flex items-center gap-1.5">
+          Vagas Abertas
+          <span id="nav-job-count" class="px-2 py-0.5 text-xs font-bold rounded-full bg-studio-lime/15 text-studio-lime border border-studio-lime/30">6</span>
+        </a>
+        <a href="#processo" class="hover:text-studio-lime transition-colors">Processo Seletivo</a>
+      </nav>
+
+      <!-- Ações Desktop / Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#candidatura" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-studio-lime text-black font-semibold text-sm hover:bg-lime-300 transition-all shadow-lg shadow-studio-lime/10">
+          <span>Candidatar-se</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+
+        <!-- Botão Menu Mobile -->
+        <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-xl bg-studio-card border border-studio-border text-zinc-200 hover:border-studio-lime">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-studio-surface border-b border-studio-border px-4 pt-3 pb-6 space-y-3">
+      <a href="#sobre" class="block py-2.5 px-3 rounded-xl text-zinc-200 hover:bg-studio-card">Sobre o Estúdio</a>
+      <a href="#cultura" class="block py-2.5 px-3 rounded-xl text-zinc-200 hover:bg-studio-card">Cultura & Benefícios</a>
+      <a href="#vagas" class="block py-2.5 px-3 rounded-xl text-zinc-200 hover:bg-studio-card font-medium text-studio-lime">Vagas Abertas</a>
+      <a href="#processo" class="block py-2.5 px-3 rounded-xl text-zinc-200 hover:bg-studio-card">Processo Seletivo</a>
+      <a href="#candidatura" class="block w-full text-center py-3 rounded-xl bg-studio-lime text-black font-bold">Enviar Portfólio</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden">
+    <!-- Elementos Geométricos / Blobs Abstratos de Fundo -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 bg-studio-violet/20 rounded-full blur-[120px]"></div>
+    <div class="pointer-events-none absolute top-40 -right-24 w-[28rem] h-[28rem] bg-studio-lime/15 rounded-full blur-[130px]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Coluna Principal: Slogan & Manifesto -->
+        <div class="lg:col-span-8 space-y-8">
+          <!-- Badge de Recrutamento -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-studio-card border border-studio-border text-xs sm:text-sm font-medium text-zinc-300">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-studio-lime opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-studio-lime"></span>
+            </span>
+            <span>Carreiras 2026 • Estamos contratando talentos criativos</span>
+          </div>
+
+          <!-- Slogan em Destaque Absoluto -->
+          <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.06] text-white">
+            Fugindo do óbvio, <br class="hidden sm:block" />
+            <span class="text-gradient-lime">desenhando o futuro.</span>
+          </h1>
+
+          <p class="text-base sm:text-xl text-zinc-400 max-w-2xl leading-relaxed">
+            No <strong class="text-white font-semibold">Traço Futuro Studio</strong>, recusamos fórmulas prontas e templates genéricos. Buscamos designers, ilustradores e diretores de arte obcecados por estética, tipografia e estratégia para construir marcas icônicas ao redor do mundo.
+          </p>
+
+          <!-- CTAs Principais -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#vagas" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-2xl bg-studio-lime text-black font-display font-bold text-base hover:bg-lime-300 transition-all shadow-xl shadow-studio-lime/15">
+              <span>Explorar Vagas Abertas</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#sobre" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-2xl bg-studio-card border border-studio-border text-white font-medium text-base hover:border-zinc-500 transition-all">
+              <span>Conhecer o Estúdio</span>
+            </a>
+          </div>
+
+          <!-- Métricas Rápidas -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-studio-border/80 max-w-xl">
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-white">100%</p>
+              <p class="text-xs sm:text-sm text-zinc-400">Cultura Design-First</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-studio-lime">+45</p>
+              <p class="text-xs sm:text-sm text-zinc-400">Criativos no Time</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl sm:text-3xl font-bold text-white">18</p>
+              <p class="text-xs sm:text-sm text-zinc-400">Prêmios de Design</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Arte Geométrica Interativa / Cartão Manifesto -->
+        <div class="lg:col-span-4">
+          <div class="relative rounded-3xl bg-studio-card border border-studio-border p-6 sm:p-8 overflow-hidden animate-float">
+            <!-- SVG Abstrato de Estúdio -->
+            <div class="flex items-center justify-between mb-6">
+              <span class="text-xs font-mono uppercase tracking-widest text-studio-lime px-3 py-1 rounded-full bg-studio-lime/10 border border-studio-lime/20">
+                MANIFESTO.SVG
+              </span>
+              <svg class="w-8 h-8 text-studio-violet animate-spin-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+
+            <!-- Composição Vetorial -->
+            <div class="relative h-52 rounded-2xl bg-studio-bg border border-studio-border/80 flex items-center justify-center overflow-hidden mb-6">
+              <svg class="w-full h-full" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="85" cy="100" r="56" stroke="#D4FF33" stroke-width="2" stroke-dasharray="6 6" />
+                <rect x="135" y="42" width="116" height="116" rx="24" fill="#8B5CF6" fill-opacity="0.22" stroke="#8B5CF6" stroke-width="2" />
+                <path d="M55 155L265 45" stroke="#22D3EE" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="193" cy="100" r="24" fill="#D4FF33" />
+                <!-- Alças Bezier simulando software vetorial -->
+                <rect x="51" y="151" width="8" height="8" fill="#FFFFFF" stroke="#09090B" stroke-width="1.5" />
+                <rect x="261" y="41" width="8" height="8" fill="#FFFFFF" stroke="#09090B" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <blockquote class="space-y-2">
+              <p class="font-display text-lg font-semibold text-white leading-snug">
+                “O bom design resolve problemas. O design extraordinário cria novos universos visuais.”
+              </p>
+              <footer class="text-xs text-zinc-400">
+                — Direção Criativa, Traço Futuro Studio
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Faixa Marquee Tipográfica -->
+    <div class="mt-20 border-y border-studio-border bg-studio-surface/70 py-4 overflow-hidden">
+      <div class="flex whitespace-nowrap animate-marquee font-display text-sm sm:text-base font-semibold tracking-widest uppercase text-zinc-400">
+        <div class="flex items-center gap-8 mx-4">
+          <span class="text-studio-lime">✦ FUGINDO DO ÓBVIO, DESENHANDO O FUTURO</span>
+          <span>•</span>
+          <span>BRANDING & IDENTIDADE VISUAL</span>
+          <span>•</span>
+          <span>UI/UX & PRODUTOS DIGITAIS</span>
+          <span>•</span>
+          <span>MOTION DESIGN & 3D</span>
+          <span>•</span>
+          <span>DIREÇÃO DE ARTE</span>
+          <span>•</span>
+          <span>TIPOGRAFIA & EDITORIAL</span>
+        </div>
+        <div class="flex items-center gap-8 mx-4" aria-hidden="true">
+          <span class="text-studio-lime">✦ FUGINDO DO ÓBVIO, DESENHANDO O FUTURO</span>
+          <span>•</span>
+          <span>BRANDING & IDENTIDADE VISUAL</span>
+          <span>•</span>
+          <span>UI/UX & PRODUTOS DIGITAIS</span>
+          <span>•</span>
+          <span>MOTION DESIGN & 3D</span>
+          <span>•</span>
+          <span>DIREÇÃO DE ARTE</span>
+          <span>•</span>
+          <span>TIPOGRAFIA & EDITORIAL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOBRE O ESTÚDIO & CULTURA (BENTO GRID) ==================== -->
+  <section id="sobre" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-studio-lime">01 / Nossa Filosofia</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-3">
+          Um estúdio feito por designers, para designers.
+        </h2>
+        <p class="text-zinc-400 text-base sm:text-lg mt-4 leading-relaxed">
+          Nascemos da inquietação contra o design pasteurizado. Trabalhamos com startups inovadoras, marcas culturais e empresas globais que desejam coragem estética e rigor técnico em cada pixel.
+        </p>
+      </div>
+
+      <!-- Bento Grid Assimétrico -->
+      <div id="cultura" class="grid grid-cols-1 md:grid-cols-6 gap-5">
+        <!-- Card Grande 1 -->
+        <div class="md:col-span-4 bento-card rounded-3xl bg-studio-card border border-studio-border p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-studio-lime/15 border border-studio-lime/30 text-studio-lime flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white mb-3">Trabalho Remoto-First & Flexibilidade Real</h3>
+            <p class="text-zinc-400 leading-relaxed">
+              Acreditamos na criatividade sem fronteiras geográficas. Temos vagas 100% remotas para todo o Brasil e posições híbridas em nosso hub criativo na Vila Madalena (São Paulo/SP), com horários flexíveis focados em entregas e qualidade, não em bater ponto.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs bg-studio-bg border border-studio-border text-zinc-300">Home Office</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-studio-bg border border-studio-border text-zinc-300">Hub SP (Opcional)</span>
+            <span class="px-3 py-1 rounded-full text-xs bg-studio-bg border border-studio-border text-zinc-300">Sexta-feira Curta</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="md:col-span-2 bento-card rounded-3xl bg-studio-card border border-studio-border p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-studio-violet/15 border border-studio-violet/30 text-studio-violet flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Setup & Softwares Pro</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              MacBook Pro / Workstation fornecida pelo estúdio, licença completa Adobe Creative Cloud, Figma Organization, Cinema 4D, fontes exclusivas e auxílio mensal para ergonomia.
+            </p>
+          </div>
+          <p class="text-xs font-mono text-studio-violet mt-6">+ R$ 350/mês Auxílio Home Office</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="md:col-span-2 bento-card rounded-3xl bg-studio-card border border-studio-border p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-studio-cyan/15 border border-studio-cyan/30 text-studio-cyan flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Bolsa Criativa & Cursos</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Verba anual de R$ 3.000 para livros de arte, workshops de tipografia, eventos internacionais (como OFFF e Config) e mentorias internas semanais.
+            </p>
+          </div>
+          <p class="text-xs font-mono text-studio-cyan mt-6">Evolução Contínua</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="md:col-span-2 bento-card rounded-3xl bg-studio-card border border-studio-border p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-studio-coral/15 border border-studio-coral/30 text-studio-coral flex items-center justify-center mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Saúde & Bem-Estar Integral</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Plano de saúde e odontológico nacional sem coparticipação, Gympass/Wellhub, terapia online subsidiada e vale-alimentação/refeição flexível de R$ 1.100/mês.
+            </p>
+          </div>
+          <p class="text-xs font-mono text-studio-coral mt-6">Cuidado com quem cria</p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="md:col-span-2 bento-card rounded-3xl bg-gradient-to-br from-studio-card to-studio-lime/10 border border-studio-border p-7 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-studio-lime text-black flex items-center justify-center mb-6 font-display font-bold text-lg">
+              PLR
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-2">Participação nos Lucros & Autoria</h3>
+            <p class="text-zinc-400 text-sm leading-relaxed">
+              Todos os designers têm crédito nominal nos cases publicados no Behance/Awwwards e recebem distribuição semestral de lucros (até 1,5 salário extra/ano).
+            </p>
+          </div>
+          <p class="text-xs font-mono text-studio-lime mt-6">Seu nome nos créditos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VAGAS DE EMPREGO (FILTRÁVEL & DETALHADA) ==================== -->
+  <section id="vagas" class="py-20 lg:py-28 bg-studio-surface/60 border-y border-studio-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Cabeçalho da Seção -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-studio-lime">02 / Oportunidades</span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-3">
+            Vagas Abertas no Estúdio
+          </h2>
+          <p class="text-zinc-400 text-base sm:text-lg mt-3 max-w-2xl">
+            Filtre por especialidade ou modelo de trabalho e clique em <strong class="text-white">Ver Detalhes</strong> para conferir escopo completo, requisitos e remuneração.
+          </p>
+        </div>
+
+        <!-- Contador dinâmico -->
+        <div class="text-sm text-zinc-400 bg-studio-card border border-studio-border px-4 py-2.5 rounded-xl self-start lg:self-end">
+          Exibindo <span id="visible-jobs-count" class="font-bold text-studio-lime">6</span> vagas disponíveis
+        </div>
+      </div>
+
+      <!-- Barra de Filtros Interativos -->
+      <div class="bg-studio-card border border-studio-border rounded-2xl p-4 sm:p-5 mb-10 space-y-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <!-- Filtros de Área -->
+          <div class="flex flex-wrap items-center gap-2" id="area-filters">
+            <span class="text-xs uppercase tracking-wider text-zinc-500 mr-1 font-semibold">Área:</span>
+            <button data-area="Todas" class="filter-area-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-studio-lime text-black transition-all">
+              Todas
+            </button>
+            <button data-area="Branding" class="filter-area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-studio-bg text-zinc-300 border border-studio-border hover:border-zinc-500 transition-all">
+              Identidade Visual & Branding
+            </button>
+            <button data-area="UI/UX" class="filter-area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-studio-bg text-zinc-300 border border-studio-border hover:border-zinc-500 transition-all">
+              UI/UX & Digital
+            </button>
+            <button data-area="Motion" class="filter-area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-studio-bg text-zinc-300 border border-studio-border hover:border-zinc-500 transition-all">
+              Motion Design & 3D
+            </button>
+            <button data-area="Direção de Arte" class="filter-area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-studio-bg text-zinc-300 border border-studio-border hover:border-zinc-500 transition-all">
+              Direção de Arte
+            </button>
+          </div>
+
+          <!-- Filtros de Modelo -->
+          <div class="flex flex-wrap items-center gap-2" id="model-filters">
+            <span class="text-xs uppercase tracking-wider text-zinc-500 mr-1 font-semibold">Modelo:</span>
+            <button data-model="Todos" class="filter-model-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-black transition-all">
+              Todos
+            </button>
+            <button data-model="Remoto" class="filter-model-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-studio-bg text-zinc-300 border border-studio-border hover:border-zinc-500 transition-all">
+              Remoto
+            </button>
+            <button data-model="Híbrido" class="filter-model-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-studio-bg text-zinc-300 border border-studio-border hover:border-zinc-500 transition-all">
+              Híbrido (SP)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid de Cards de Vagas (Renderizado via JS) -->
+      <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Os cards detalhados são injetados dinamicamente pelo JavaScript -->
+      </div>
+
+      <!-- Estado Vazio (caso nenhum filtro combine) -->
+      <div id="empty-jobs-state" class="hidden text-center py-16 px-4 rounded-3xl bg-studio-card border border-studio-border">
+        <p class="font-display text-2xl font-bold text-white mb-2">Nenhuma vaga encontrada com esses filtros</p>
+        <p class="text-zinc-400 mb-6">Tente limpar os filtros ou envie seu portfólio para nosso Banco de Talentos.</p>
+        <button id="reset-filters-btn" class="px-6 py-3 rounded-xl bg-studio-lime text-black font-semibold text-sm hover:bg-lime-300">
+          Mostrar Todas as Vagas
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROCESSO SELETIVO ==================== -->
+  <section id="processo" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-14">
+        <span class="text-xs font-mono uppercase tracking-widest text-studio-lime">03 / Transparência</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-3">
+          Como funciona nosso Processo Seletivo
+        </h2>
+        <p class="text-zinc-400 text-base sm:text-lg mt-4">
+          Sem testes exploratórios não remunerados ou processos intermináveis. Valorizamos seu tempo e damos feedback humano em todas as etapas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Etapa 1 -->
+        <div class="bento-card rounded-3xl bg-studio-card border border-studio-border p-7 relative overflow-hidden">
+          <span class="font-display text-5xl font-bold text-white/10 absolute top-5 right-6">01</span>
+          <div class="w-10 h-10 rounded-xl bg-studio-lime/15 text-studio-lime flex items-center justify-center font-bold mb-5">1</div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">Análise de Portfólio</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Nossos diretores de arte analisam seu repertório visual, domínio de grid, tipografia, acabamento e capacidade de resolver problemas fora do óbvio.
+          </p>
+          <span class="inline-block mt-4 text-xs font-mono text-zinc-500">Prazo médio: 4 dias úteis</span>
+        </div>
+
+        <!-- Etapa 2 -->
+        <div class="bento-card rounded-3xl bg-studio-card border border-studio-border p-7 relative overflow-hidden">
+          <span class="font-display text-5xl font-bold text-white/10 absolute top-5 right-6">02</span>
+          <div class="w-10 h-10 rounded-xl bg-studio-violet/15 text-studio-violet flex items-center justify-center font-bold mb-5">2</div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">Bate-papo & Cultura</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Uma conversa leve de 35 minutos com Pessoas & Cultura para conhecer sua trajetória, referências criativas, expectativas e alinhar o modelo de trabalho.
+          </p>
+          <span class="inline-block mt-4 text-xs font-mono text-zinc-500">Online via Google Meet</span>
+        </div>
+
+        <!-- Etapa 3 -->
+        <div class="bento-card rounded-3xl bg-studio-card border border-studio-border p-7 relative overflow-hidden">
+          <span class="font-display text-5xl font-bold text-white/10 absolute top-5 right-6">03</span>
+          <div class="w-10 h-10 rounded-xl bg-studio-cyan/15 text-studio-cyan flex items-center justify-center font-bold mb-5">3</div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">Case ou Desafio Pago</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Você escolhe: apresentar profundamente um case real do seu portfólio ou realizar um micro-desafio criativo <strong class="text-zinc-200">100% remunerado</strong>.
+          </p>
+          <span class="inline-block mt-4 text-xs font-mono text-studio-cyan">Zero trabalho gratuito</span>
+        </div>
+
+        <!-- Etapa 4 -->
+        <div class="bento-card rounded-3xl bg-studio-card border border-studio-border p-7 relative overflow-hidden">
+          <span class="font-display text-5xl font-bold text-white/10 absolute top-5 right-6">04</span>
+          <div class="w-10 h-10 rounded-xl bg-studio-lime text-black flex items-center justify-center font-bold mb-5">4</div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">Proposta & Boas-vindas</h3>
+          <p class="text-zinc-400 text-sm leading-relaxed">
+            Apresentação formal da proposta, envio do seu Kit Welcome + equipamento para sua casa e onboarding criativo com toda a equipe do estúdio.
+          </p>
+          <span class="inline-block mt-4 text-xs font-mono text-studio-lime">Bem-vindo ao futuro!</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FORMULÁRIO DE CANDIDATURA ==================== -->
+  <section id="candidatura" class="py-20 lg:py-28 bg-studio-surface/70 border-t border-studio-border">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-studio-lime">04 / Faça Parte</span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mt-3">
+          Envie sua Candidatura
+        </h2>
+        <p class="text-zinc-400 text-base sm:text-lg mt-3 max-w-xl mx-auto">
+          Seu portfólio fala mais alto que qualquer currículo tradicional. Preencha os dados abaixo e mostre como você desenha o futuro.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-studio-card border border-studio-border p-6 sm:p-10 shadow-2xl">
+        <form id="application-form" class="space-y-6" novalidate>
+          <!-- Linha 1: Nome e E-mail -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="candidate-name" class="block text-sm font-medium text-zinc-200 mb-2">Nome Completo *</label>
+              <input type="text" id="candidate-name" required placeholder="Ex: Marina Costa"
+                class="w-full px-4 py-3.5 rounded-xl bg-studio-bg border border-studio-border text-white placeholder-zinc-500 focus:outline-none focus:border-studio-lime transition-colors" />
+            </div>
+            <div>
+              <label for="candidate-email" class="block text-sm font-medium text-zinc-200 mb-2">E-mail Profissional *</label>
+              <input type="email" id="candidate-email" required placeholder="marina@seuportfolio.com"
+                class="w-full px-4 py-3.5 rounded-xl bg-studio-bg border border-studio-border text-white placeholder-zinc-500 focus:outline-none focus:border-studio-lime transition-colors" />
+            </div>
+          </div>
+
+          <!-- Linha 2: WhatsApp e Vaga Desejada -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="candidate-phone" class="block text-sm font-medium text-zinc-200 mb-2">Telefone / WhatsApp *</label>
+              <input type="tel" id="candidate-phone" required placeholder="(11) 99999-9999"
+                class="w-full px-4 py-3.5 rounded-xl bg-studio-bg border border-studio-border text-white placeholder-zinc-500 focus:outline-none focus:border-studio-lime transition-colors" />
+            </div>
+            <div>
+              <label for="candidate-role" class="block text-sm font-medium text-zinc-200 mb-2">Vaga Desejada *</label>
+              <select id="candidate-role" required
+                class="w-full px-4 py-3.5 rounded-xl bg-studio-bg border border-studio-border text-white focus:outline-none focus:border-studio-lime transition-colors">
+                <!-- Opções sincronizadas automaticamente com o array de vagas -->
+              </select>
+            </div>
+          </div>
+
+          <!-- Linha 3: Link do Portfólio e LinkedIn -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="candidate-portfolio" class="block text-sm font-medium text-zinc-200 mb-2">
+                Link do Portfólio (Behance, Dribbble, Site ou GitHub) *
+              </label>
+              <input type="url" id="candidate-portfolio" required placeholder="https://behance.net/seuperfil"
+                class="w-full px-4 py-3.5 rounded-xl bg-studio-bg border border-studio-border text-white placeholder-zinc-500 focus:outline-none focus:border-studio-lime transition-colors" />
+            </div>
+            <div>
+              <label for="candidate-linkedin" class="block text-sm font-medium text-zinc-200 mb-2">LinkedIn (Opcional)</label>
+              <input type="url" id="candidate-linkedin" placeholder="https://linkedin.com/in/seuperfil"
+                class="w-full px-4 py-3.5 rounded-xl bg-studio-bg border border-studio-border text-white placeholder-zinc-500 focus:outline-none focus:border-studio-lime transition-colors" />
+            </div>
+          </div>
+
+          <!-- Linha 4: Senioridade e Pretensão Salarial -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div>
+              <label for="candidate-level" class="block text-sm font-medium text-zinc-200 mb-2">Nível de Experiência *</label>
+              <select id="candidate-level" required
+                class="w-full px-4 py-3.5 rounded-xl bg-studio-bg border border-studio-border text-white focus:outline-none focus:border-studio-lime transition-colors">
+                <option value="Júnior (1 a 2 anos)">Júnior (1 a 2 anos)</option>
+                <option value="Pleno (3 a 5 anos)" selected>Pleno (3 a 5 anos)</option>
+                <option value="Sênior (5+ anos)">Sênior (5+ anos)</option>
+                <option value="Liderança / Direção">Liderança / Direção</option>
+              </select>
+            </div>
+            <div>
+              <label for="candidate-salary" class="block text-sm font-medium text-zinc-200 mb-2">Pretensão Salarial (CLT ou PJ) *</label>
+              <input type="text" id="candidate-salary" required placeholder="Ex: R$ 6.500 (PJ) ou R$ 5.800 (CLT)"
+                class="w-full px-4 py-3.5 rounded-xl bg-studio-bg border border-studio-border text-white placeholder-zinc-500 focus:outline-none focus:border-studio-lime transition-colors" />
+            </div>
+          </div>
+
+          <!-- Mensagem Criativa -->
+          <div>
+            <label for="candidate-pitch" class="block text-sm font-medium text-zinc-200 mb-2">
+              Por que você foge do óbvio? (Conte sobre um projeto ou referência que te inspira) *
+            </label>
+            <textarea id="candidate-pitch" rows="4" required placeholder="Conte brevemente sobre sua visão de design, ferramentas favoritas ou aquele projeto que você mais tem orgulho..."
+              class="w-full px-4 py-3.5 rounded-xl bg-studio-bg border border-studio-border text-white placeholder-zinc-500 focus:outline-none focus:border-studio-lime transition-colors"></textarea>
+          </div>
+
+          <!-- Alerta de Erro de Validação -->
+          <div id="form-error-box" class="hidden p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm">
+            Por favor, preencha todos os campos obrigatórios (*) e verifique se o link do portfólio começa com http:// ou https://.
+          </div>
+
+          <!-- Botão Enviar -->
+          <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-studio-lime text-black font-display font-bold text-base sm:text-lg hover:bg-lime-300 transition-all shadow-xl shadow-studio-lime/15 flex items-center justify-center gap-3">
+            <span>Enviar Candidatura para o Estúdio</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </form>
+
+        <!-- Confirmação de Envio com Protocolo e Cópia -->
+        <div id="application-success" class="hidden text-center py-6 space-y-6">
+          <div class="w-16 h-16 rounded-2xl bg-studio-lime/20 border border-studio-lime text-studio-lime flex items-center justify-center mx-auto">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <div>
+            <span id="protocol-badge" class="inline-block px-3.5 py-1 rounded-full bg-studio-bg border border-studio-border font-mono text-xs text-studio-lime mb-3">
+              PROTOCOLO: #TF-2026-8492
+            </span>
+            <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Candidatura Recebida com Sucesso!</h3>
+            <p id="success-message-text" class="text-zinc-400 mt-2 max-w-lg mx-auto">
+              Obrigado pelo interesse! Nossa equipe de Direção de Arte avaliará seu portfólio em breve.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <button id="copy-summary-btn" type="button" class="px-5 py-3 rounded-xl bg-studio-bg border border-studio-border text-white text-sm font-medium hover:border-studio-lime transition-colors flex items-center gap-2">
+              <svg class="w-4 h-4 text-studio-lime" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span id="copy-btn-label">Copiar Resumo da Candidatura</span>
+            </button>
+            <button id="new-application-btn" type="button" class="px-5 py-3 rounded-xl bg-studio-lime text-black text-sm font-bold hover:bg-lime-300 transition-colors">
+              Enviar Outra Candidatura
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer class="bg-studio-bg border-t border-studio-border pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-studio-border">
+        <!-- Marca e Slogan -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-studio-lime text-black flex items-center justify-center font-display font-bold text-lg">
+              TF
+            </div>
+            <span class="font-display font-bold text-xl text-white">TRAÇO<span class="text-studio-lime">FUTURO</span></span>
+          </div>
+          <p class="font-display text-lg font-semibold text-zinc-200">
+            “Fugindo do óbvio, desenhando o futuro.”
+          </p>
+          <p class="text-sm text-zinc-400 max-w-sm leading-relaxed">
+            Estúdio independente de Design Gráfico, Branding e Experiências Digitais. Baseado em São Paulo, operando de forma remota para o mundo.
+          </p>
+        </div>
+
+        <!-- Links Rápidos -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Navegação</h4>
+          <ul class="space-y-2.5 text-sm text-zinc-400">
+            <li><a href="#sobre" class="hover:text-studio-lime transition-colors">Sobre o Estúdio</a></li>
+            <li><a href="#cultura" class="hover:text-studio-lime transition-colors">Cultura & Benefícios</a></li>
+            <li><a href="#vagas" class="hover:text-studio-lime transition-colors">Vagas Abertas</a></li>
+            <li><a href="#processo" class="hover:text-studio-lime transition-colors">Processo Seletivo</a></li>
+            <li><a href="#candidatura" class="hover:text-studio-lime transition-colors">Formulário de Candidatura</a></li>
+          </ul>
+        </div>
+
+        <!-- Comunidade & GitHub Pages -->
+        <div class="md:col-span-4 space-y-4">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Conecte-se & Deploy</h4>
+          <div class="flex flex-wrap gap-2.5">
+            <a href="https://behance.net" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-studio-card border border-studio-border text-xs font-medium text-zinc-300 hover:border-studio-lime hover:text-white transition-colors">
+              Behance
+            </a>
+            <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-studio-card border border-studio-border text-xs font-medium text-zinc-300 hover:border-studio-lime hover:text-white transition-colors">
+              Dribbble
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-studio-card border border-studio-border text-xs font-medium text-zinc-300 hover:border-studio-lime hover:text-white transition-colors">
+              Instagram
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-studio-card border border-studio-border text-xs font-medium text-zinc-300 hover:border-studio-lime hover:text-white transition-colors">
+              LinkedIn
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-studio-card border border-studio-border text-xs font-medium text-zinc-300 hover:border-studio-lime hover:text-white transition-colors">
+              GitHub
+            </a>
+          </div>
+
+          <!-- Botão Discreto Guia GitHub Pages -->
+          <div class="pt-2">
+            <button id="open-github-guide-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-studio-violet/15 border border-studio-violet/30 text-studio-violet text-xs font-semibold hover:bg-studio-violet/25 transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>Como publicar este site no GitHub Pages</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+        <p>© 2026 Traço Futuro Studio. Todos os direitos reservados.</p>
+        <p>Feito em arquivo único HTML5 + Tailwind CSS + JS • Pronto para GitHub Pages</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL DE DETALHES DA VAGA ==================== -->
+  <div id="job-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-studio-card border border-studio-border p-6 sm:p-9 shadow-2xl">
+      <!-- Botão Fechar -->
+      <button id="close-job-modal" aria-label="Fechar detalhes da vaga" class="sticky top-0 float-right p-2.5 rounded-xl bg-studio-bg border border-studio-border text-zinc-400 hover:text-white hover:border-studio-lime transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Conteúdo Dinâmico da Vaga -->
+      <div id="job-modal-content" class="space-y-6 clear-both pt-2">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL GUIA GITHUB PAGES ==================== -->
+  <div id="github-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-studio-card border border-studio-border p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-4 border-b border-studio-border">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-lg bg-studio-lime text-black font-mono text-xs font-bold">DEPLOY GRÁTIS</span>
+          <h3 class="font-display text-xl font-bold text-white">Publicando no GitHub Pages</h3>
+        </div>
+        <button id="close-github-modal" aria-label="Fechar guia" class="p-2 rounded-xl bg-studio-bg border border-studio-border text-zinc-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 mt-5 text-sm text-zinc-300 leading-relaxed">
+        <p>Este site foi construído em <strong class="text-white">arquivo único (index.html)</strong> sem dependências de build, ideal para hospedagem gratuita no GitHub:</p>
+        <ol class="space-y-3 list-decimal list-inside bg-studio-bg p-5 rounded-2xl border border-studio-border">
+          <li>Crie um novo repositório público no GitHub (ex: <code class="text-studio-lime">traco-futuro-carreiras</code>).</li>
+          <li>Faça upload deste arquivo renomeado exatamente como <code class="text-studio-lime">index.html</code>.</li>
+          <li>No repositório, acesse a aba <strong class="text-white">Settings</strong> &rarr; <strong class="text-white">Pages</strong> (no menu lateral esquerdo).</li>
+          <li>Em <em>Build and deployment &gt; Branch</em>, selecione <code class="text-studio-cyan">main</code> e pasta <code class="text-studio-cyan">/ (root)</code>, depois clique em <strong class="text-white">Save</strong>.</li>
+          <li>Em cerca de 1 minuto seu link público <code class="text-studio-lime">https://seu-usuario.github.io/traco-futuro-carreiras/</code> estará no ar!</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT INTERATIVO ==================== -->
+  <script>
+    // Banco de Dados Detalhado das Vagas do Estúdio
+    const jobsData = [
+      {
+        id: 'designer-senior-branding',
+        title: 'Designer Gráfico Sênior (Identidade Visual & Branding)',
+        area: 'Branding',
+        areaLabel: 'Identidade Visual & Branding',
+        level: 'Sênior',
+        model: 'Remoto',
+        location: '100% Remoto (Brasil)',
+        contract: 'PJ ou CLT',
+        salary: 'R$ 6.500 a R$ 8.500',
+        tools: ['Illustrator', 'Figma', 'InDesign', 'Photoshop', 'After Effects'],
+        summary: 'Lidere a criação de sistemas visuais proprietários, manuais de marca vivos e direção tipográfica para clientes que buscam romper o padrão do mercado.',
+        challenge: 'Você será o ponto focal criativo em projetos de rebranding e criação de marcas do zero, traduzindo estratégias complexas em identidades visuais memoráveis, escaláveis e fora do óbvio.',
+        responsibilities: [
+          'Conceber e desenvolver identidades visuais completas (logotipos, sistemas tipográficos, paletas, grafismos e key visuals).',
+          'Estruturar Brandbooks interativos no Figma e manuais editoriais de alta precisão.',
+          'Apresentar conceitos criativos diretamente aos clientes com argumentação estratégica.',
+          'Mentorizar designers júnior e pleno nas revisões de grid, kerning e fechamento de arquivos.'
+        ],
+        requirements: [
+          'Portfólio sólido com cases reais de Identidade Visual e Branding (Behance ou site próprio).',
+          'Domínio avançado de Adobe Illustrator, InDesign, Photoshop e Figma.',
+          'Olhar apurado para tipografia, composição assimétrica, teoria das cores e impressão.',
+          'Experiência mínima de 5 anos atuando em estúdios de design ou agências criativas.'
+        ],
+        differentials: [
+          'Noções de motion básico para dar vida aos logotipos nas apresentações.',
+          'Experiência com design de embalagens e projetos culturais.'
+        ]
+      },
+      {
+        id: 'ui-ux-designer-pleno',
+        title: 'UI/UX Designer Pleno (Produtos & Experiências Digitais)',
+        area: 'UI/UX',
+        areaLabel: 'UI/UX & Digital',
+        level: 'Pleno',
+        model: 'Híbrido',
+        location: 'Híbrido — Vila Madalena, São Paulo/SP (2x/sem)',
+        contract: 'CLT ou PJ',
+        salary: 'R$ 5.500 a R$ 7.000',
+        tools: ['Figma', 'Framer', 'Prototipação', 'Design Systems', 'Notion'],
+        summary: 'Projete interfaces digitais interativas, Design Systems escaláveis e sites premiados com foco em usabilidade e direção de arte digital.',
+        challenge: 'Unir rigor funcional de UX com estética de estúdio de design contemporâneo, criando experiências web e mobile fluidas, responsivas e memoráveis.',
+        responsibilities: [
+          'Criar wireframes, fluxos de navegação, protótipos navegáveis e interfaces de alta fidelidade no Figma.',
+          'Construir e manter Design Systems com tokens, componentes e variantes documentadas.',
+          'Colaborar diretamente com desenvolvedores front-end garantindo fidelidade pixel-perfect e micro-interações.',
+          'Conduzir benchmarks visuais e testes rápidos de usabilidade com usuários.'
+        ],
+        requirements: [
+          'Portfólio comprovando projetos de Web Design, SaaS ou aplicativos mobile.',
+          'Domínio avançado de Figma (Auto Layout, Variables, Component Properties).',
+          'Conhecimento sólido de acessibilidade (contraste WCAG), grids responsivos e hierarquia visual.',
+          'Disponibilidade para modelo híbrido em São Paulo/SP.'
+        ],
+        differentials: [
+          'Conhecimento em Framer, Webflow ou noções de HTML/CSS/Tailwind.',
+          'Experiência com animações de interface (Lottie / Rive).'
+        ]
+      },
+      {
+        id: 'motion-designer-3d',
+        title: 'Motion Designer & 3D Artist',
+        area: 'Motion',
+        areaLabel: 'Motion Design & 3D',
+        level: 'Pleno / Sênior',
+        model: 'Remoto',
+        location: '100% Remoto (Brasil)',
+        contract: 'PJ ou CLT',
+        salary: 'R$ 5.000 a R$ 6.800',
+        tools: ['After Effects', 'Blender', 'Cinema 4D', 'Illustrator', 'Premiere'],
+        summary: 'Dê movimento, textura e profundidade 3D às identidades visuais, campanhas digitais e manifestos audiovisuais do estúdio.',
+        challenge: 'Transformar sistemas gráficos estáticos em narrativas dinâmicas, criando animações tipográficas, renders estilizados e vinhetas de alto impacto.',
+        responsibilities: [
+          'Desenvolver motion branding, animações de logotipo, tipografia cinética e reels de case.',
+          'Modelar, texturizar e iluminar cenas e objetos 3D estilizados no Blender ou Cinema 4D.',
+          'Criar storyboards e animatics para aprovação criativa junto à Direção de Arte.',
+          'Otimizar entregas para redes sociais, web (Lottie/WebM) e telas de eventos.'
+        ],
+        requirements: [
+          'Reel ou portfólio demonstrando domínio dos 12 princípios da animação e timing.',
+          'Experiência avançada em After Effects e conhecimento intermediário/avançado em Blender ou C4D.',
+          'Sensibilidade estética para iluminação, shaders e composição pós-produção.'
+        ],
+        differentials: [
+          'Conhecimento em sound design básico para sincronização de ritmo.',
+          'Experiência com Spline ou Three.js para 3D interativo na web.'
+        ]
+      },
+      {
+        id: 'designer-junior-social-editorial',
+        title: 'Designer Gráfico Júnior (Social Media & Editorial)',
+        area: 'Branding',
+        areaLabel: 'Identidade Visual & Branding',
+        level: 'Júnior',
+        model: 'Remoto',
+        location: '100% Remoto (Brasil)',
+        contract: 'CLT',
+        salary: 'R$ 3.000 a R$ 3.800',
+        tools: ['Photoshop', 'Illustrator', 'Figma', 'InDesign'],
+        summary: 'Desdobre identidades visuais arrojadas para campanhas digitais, carrosséis editoriais, apresentações e materiais gráficos.',
+        challenge: 'Manter a consistência estética das marcas do estúdio no dia a dia digital, trazendo frescor visual e zero cara de "post genérico".',
+        responsibilities: [
+          'Criar peças visuais para Instagram, LinkedIn, YouTube e campanhas de performance.',
+          'Diagramar apresentações institucionais, e-books e relatórios criativos.',
+          'Auxiliar na preparação de mockups realistas para apresentação de projetos.',
+          'Participar das sessões semanais de brainstorming e crítica criativa do time.'
+        ],
+        requirements: [
+          'Portfólio com projetos acadêmicos, autorais ou profissionais que demonstrem bom senso estético.',
+          'Bom domínio de Photoshop, Illustrator e Figma.',
+          'Vontade genuína de aprender tipografia, grid e direção de arte.'
+        ],
+        differentials: [
+          'Noções básicas de edição de vídeo curto (CapCut Pro / Premiere) ou animação simples.',
+          'Interesse por ilustração vetorial ou colagem digital.'
+        ]
+      },
+      {
+        id: 'diretor-arte-pleno-senior',
+        title: 'Diretor(a) de Arte Pleno/Sênior',
+        area: 'Direção de Arte',
+        areaLabel: 'Direção de Arte',
+        level: 'Pleno / Sênior',
+        model: 'Híbrido',
+        location: 'Híbrido — Vila Madalena, São Paulo/SP',
+        contract: 'PJ ou CLT',
+        salary: 'R$ 7.500 a R$ 9.500',
+        tools: ['Photoshop', 'Illustrator', 'Figma', 'Midjourney / IA', 'InDesign'],
+        summary: 'Conceitue campanhas visuais icônicas, dirija ensaios fotográficos e guie o olhar estético de squads multidisciplinares.',
+        challenge: 'Elevar a barra criativa de todas as entregas do estúdio, conectando cultura contemporânea, arte, fotografia e tecnologia.',
+        responsibilities: [
+          'Liderar o conceito visual (Big Idea) de campanhas integradas, lançamentos de marca e key visuals.',
+          'Elaborar moodboards, tratamentos visuais e dirigir produções fotográficas e de vídeo.',
+          'Trabalhar em dupla com redatores criativos e estrategistas de marca.',
+          'Garantir excelência estética do briefing à entrega final.'
+        ],
+        requirements: [
+          'Portfólio consistente com campanhas, direção de fotografia/cena e key visuals de alto nível.',
+          'Vasto repertório cultural, artístico e de tendências globais de design.',
+          'Experiência prévia liderando projetos ou orientando designers.'
+        ],
+        differentials: [
+          'Domínio avançado de fluxos criativos com IA generativa (Midjourney/Firefly) integrados ao Photoshop.',
+          'Experiência com cenografia, eventos ou ativação de marca.'
+        ]
+      },
+      {
+        id: 'brand-illustrator-packaging',
+        title: 'Ilustrador(a) & Designer de Embalagens',
+        area: 'Direção de Arte',
+        areaLabel: 'Direção de Arte',
+        level: 'Pleno',
+        model: 'Remoto',
+        location: '100% Remoto (Brasil)',
+        contract: 'PJ ou CLT',
+        salary: 'R$ 4.800 a R$ 6.400',
+        tools: ['Illustrator', 'Procreate', 'Photoshop', 'Dimension / Blender'],
+        summary: 'Crie universos ilustrados exclusivos, mascotes, iconografias customizadas e embalagens que saltam nas prateleiras e no digital.',
+        challenge: 'Desenvolver traços autorais adaptáveis às diretrizes de cada marca, dominando também facas técnicas e acabamentos gráficos.',
+        responsibilities: [
+          'Criar ilustrações vetoriais e digitais sob medida para marcas, sites e produtos.',
+          'Desenvolver projetos completos de embalagem (estrutura, rótulos, fechamento para gráfica e mockups 3D).',
+          'Construir bibliotecas de ícones e grafismos proprietários.'
+        ],
+        requirements: [
+          'Portfólio focado em ilustração autoral e/ou design de embalagens.',
+          'Domínio técnico de fechamento de arquivos para impressão (CMYK, Pantone, verniz localizado, facas).',
+          'Experiência sólida com Adobe Illustrator e Photoshop.'
+        ],
+        differentials: [
+          'Experiência com Lettering customizado.',
+          'Renderização realista de embalagens no Blender ou Adobe Dimension.'
+        ]
+      }
+    ];
+
+    // Estado atual dos filtros
+    let currentAreaFilter = 'Todas';
+    let currentModelFilter = 'Todos';
+    let lastSubmittedSummary = '';
+
+    // Elementos do DOM
+    const jobsGrid = document.getElementById('jobs-grid');
+    const emptyState = document.getElementById('empty-jobs-state');
+    const visibleCountEl = document.getElementById('visible-jobs-count');
+    const navCountEl = document.getElementById('nav-job-count');
+    const roleSelect = document.getElementById('candidate-role');
+
+    // Inicializar opções do select de vagas no formulário
+    function populateRoleSelect() {
+      roleSelect.innerHTML = '';
+      jobsData.forEach(job => {
+        const opt = document.createElement('option');
+        opt.value = job.title;
+        opt.textContent = `${job.title} (${job.model})`;
+        roleSelect.appendChild(opt);
+      });
+      const talentPoolOpt = document.createElement('option');
+      talentPoolOpt.value = 'Banco de Talentos Criativos (Espontâneo)';
+      talentPoolOpt.textContent = 'Banco de Talentos Criativos (Candidatura Espontânea)';
+      roleSelect.appendChild(talentPoolOpt);
+    }
+
+    // Renderizar cards de vagas filtrados
+    function renderJobs() {
+      const filteredJobs = jobsData.filter(job => {
+        const matchArea = currentAreaFilter === 'Todas' || job.area === currentAreaFilter;
+        const matchModel = currentModelFilter === 'Todos' || job.model === currentModelFilter;
+        return matchArea && matchModel;
+      });
+
+      visibleCountEl.textContent = filteredJobs.length;
+      navCountEl.textContent = jobsData.length;
+      jobsGrid.innerHTML = '';
+
+      if (filteredJobs.length === 0) {
+        jobsGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      jobsGrid.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+
+      filteredJobs.forEach(job => {
+        const isRemote = job.model === 'Remoto';
+        const badgeStyle = isRemote
+          ? 'bg-studio-lime/15 text-studio-lime border-studio-lime/30'
+          : 'bg-studio-violet/15 text-studio-violet border-studio-violet/30';
+
+        const card = document.createElement('article');
+        card.className = 'bento-card rounded-3xl bg-studio-card border border-studio-border p-6 sm:p-7 flex flex-col justify-between';
+
+        card.innerHTML = `
+          <div>
+            <!-- Badges de Modelo e Nível -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-semibold border ${badgeStyle}">
+                ${job.model}
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-mono bg-studio-bg border border-studio-border text-zinc-300">
+                ${job.level} • ${job.contract}
+              </span>
+            </div>
+
+            <!-- Categoria -->
+            <p class="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1.5">${job.areaLabel}</p>
+
+            <!-- Título da Vaga -->
+            <h3 class="font-display text-xl font-bold text-white leading-snug mb-3">
+              ${job.title}
+            </h3>
+
+            <!-- Resumo -->
+            <p class="text-sm text-zinc-400 leading-relaxed mb-5">
+              ${job.summary}
+            </p>
+
+            <!-- Faixa Salarial -->
+            <div class="p-3.5 rounded-2xl bg-studio-bg border border-studio-border/80 mb-5 flex items-center justify-between">
+              <span class="text-xs text-zinc-400">Remuneração</span>
+              <span class="font-display font-bold text-sm sm:text-base text-studio-lime">${job.salary}</span>
+            </div>
+
+            <!-- Tags de Ferramentas -->
+            <div class="flex flex-wrap gap-1.5 mb-6">
+              ${job.tools.map(tool => `
+                <span class="px-2.5 py-1 rounded-lg text-xs bg-studio-surface border border-studio-border text-zinc-300">
+                  ${tool}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Botões de Ação -->
+          <div class="pt-4 border-t border-studio-border/80 flex items-center gap-3">
+            <button type="button" onclick="openJobModal('${job.id}')"
+              class="w-full py-3 px-4 rounded-xl bg-white text-black font-display font-bold text-sm hover:bg-studio-lime transition-colors flex items-center justify-center gap-2">
+              <span>Ver Detalhes & Candidatar-se</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        `;
+
+        jobsGrid.appendChild(card);
+      });
+    }
+
+    // Abrir Modal com Detalhes Completos da Vaga
+    window.openJobModal = function(jobId) {
+      const job = jobsData.find(j => j.id === jobId);
+      if (!job) return;
+
+      const modal = document.getElementById('job-modal');
+      const content = document.getElementById('job-modal-content');
+
+      content.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold bg-studio-lime/15 text-studio-lime border border-studio-lime/30">
+              ${job.location}
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-studio-bg border border-studio-border text-zinc-300">
+              Nível: ${job.level}
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-studio-bg border border-studio-border text-zinc-300">
+              Regime: ${job.contract}
+            </span>
+          </div>
+
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">${job.title}</h3>
+          <p class="font-display text-xl font-bold text-studio-lime">${job.salary} <span class="text-xs font-sans font-normal text-zinc-400">+ Pacote Completo de Benefícios & PLR</span></p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-studio-bg border border-studio-border space-y-2">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider text-studio-cyan">O Desafio</h4>
+          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">${job.challenge}</p>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-display font-bold text-white text-base">Responsabilidades Principais</h4>
+          <ul class="space-y-2 text-sm text-zinc-300">
+            ${job.responsibilities.map(item => `
+              <li class="flex items-start gap-2.5">
+                <span class="text-studio-lime font-bold mt-0.5">✦</span>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-display font-bold text-white text-base">Requisitos Obrigatórios</h4>
+          <ul class="space-y-2 text-sm text-zinc-300">
+            ${job.requirements.map(item => `
+              <li class="flex items-start gap-2.5">
+                <span class="text-studio-violet font-bold mt-0.5">•</span>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-display font-bold text-white text-base">Diferenciais (Conta Pontos Extras)</h4>
+          <ul class="space-y-2 text-sm text-zinc-400">
+            ${job.differentials.map(item => `
+              <li class="flex items-start gap-2.5">
+                <span class="text-zinc-500 mt-0.5">+</span>
+                <span>${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider text-zinc-400">Stack & Ferramentas</h4>
+          <div class="flex flex-wrap gap-2">
+            ${job.tools.map(tool => `
+              <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-studio-bg border border-studio-border text-zinc-200">
+                ${tool}
+              </span>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-studio-border flex flex-col sm:flex-row gap-3">
+          <button type="button" onclick="applyForSpecificJob('${job.title.replace(/'/g, "\\'")}')"
+            class="flex-1 py-4 px-6 rounded-2xl bg-studio-lime text-black font-display font-bold text-base hover:bg-lime-300 transition-all text-center">
+            Candidatar-se para esta Vaga
+          </button>
+          <button type="button" onclick="closeModalById('job-modal')"
+            class="py-4 px-6 rounded-2xl bg-studio-bg border border-studio-border text-zinc-300 font-medium text-sm hover:text-white">
+            Voltar às Vagas
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    };
+
+    // Selecionar vaga no formulário e rolar suavemente
+    window.applyForSpecificJob = function(jobTitle) {
+      closeModalById('job-modal');
+      roleSelect.value = jobTitle;
+
+      // Garantir que o formulário esteja visível caso já tenha sido enviado antes
+      document.getElementById('application-form').classList.remove('hidden');
+      document.getElementById('application-success').classList.add('hidden');
+
+      const formSection = document.getElementById('candidatura');
+      formSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('candidate-name').focus();
+      }, 600);
+    };
+
+    function closeModalById(id) {
+      const modal = document.getElementById(id);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // Eventos de Filtro por Área
+    document.querySelectorAll('.filter-area-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-area-btn').forEach(b => {
+          b.classList.remove('bg-studio-lime', 'text-black', 'font-semibold');
+          b.classList.add('bg-studio-bg', 'text-zinc-300', 'border', 'border-studio-border', 'font-medium');
+        });
+        btn.classList.remove('bg-studio-bg', 'text-zinc-300', 'border', 'border-studio-border', 'font-medium');
+        btn.classList.add('bg-studio-lime', 'text-black', 'font-semibold');
+
+        currentAreaFilter = btn.dataset.area;
+        renderJobs();
+      });
+    });
+
+    // Eventos de Filtro por Modelo
+    document.querySelectorAll('.filter-model-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-model-btn').forEach(b => {
+          b.classList.remove('bg-white', 'text-black', 'font-semibold');
+          b.classList.add('bg-studio-bg', 'text-zinc-300', 'border', 'border-studio-border', 'font-medium');
+        });
+        btn.classList.remove('bg-studio-bg', 'text-zinc-300', 'border', 'border-studio-border', 'font-medium');
+        btn.classList.add('bg-white', 'text-black', 'font-semibold');
+
+        currentModelFilter = btn.dataset.model;
+        renderJobs();
+      });
+    });
+
+    // Reset de Filtros
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      currentAreaFilter = 'Todas';
+      currentModelFilter = 'Todos';
+      document.querySelector('.filter-area-btn[data-area="Todas"]').click();
+      document.querySelector('.filter-model-btn[data-model="Todos"]').click();
+    });
+
+    // Menu Mobile Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Fechar Modais
+    document.getElementById('close-job-modal').addEventListener('click', () => closeModalById('job-modal'));
+    document.getElementById('job-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'job-modal') closeModalById('job-modal');
+    });
+
+    document.getElementById('open-github-guide-btn').addEventListener('click', () => {
+      const m = document.getElementById('github-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    });
+    document.getElementById('close-github-modal').addEventListener('click', () => closeModalById('github-modal'));
+    document.getElementById('github-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'github-modal') closeModalById('github-modal');
+    });
+
+    // Tecla ESC fecha modais abertos
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModalById('job-modal');
+        closeModalById('github-modal');
+      }
+    });
+
+    // Validação e Envio do Formulário de Candidatura
+    const applicationForm = document.getElementById('application-form');
+    const formErrorBox = document.getElementById('form-error-box');
+    const successBox = document.getElementById('application-success');
+
+    applicationForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('candidate-name').value.trim();
+      const email = document.getElementById('candidate-email').value.trim();
+      const phone = document.getElementById('candidate-phone').value.trim();
+      const role = document.getElementById('candidate-role').value;
+      const portfolio = document.getElementById('candidate-portfolio').value.trim();
+      const linkedin = document.getElementById('candidate-linkedin').value.trim();
+      const level = document.getElementById('candidate-level').value;
+      const salary = document.getElementById('candidate-salary').value.trim();
+      const pitch = document.getElementById('candidate-pitch').value.trim();
+
+      const isValidUrl = /^https?:\/\/.+/i.test(portfolio);
+      const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      if (!name || !isValidEmail || !phone || !isValidUrl || !salary || !pitch) {
+        formErrorBox.classList.remove('hidden');
+        return;
+      }
+
+      formErrorBox.classList.add('hidden');
+
+      // Gerar protocolo único
+      const randomDigits = Math.floor(1000 + Math.random() * 9000);
+      const protocol = `#TF-2026-${randomDigits}`;
+
+      document.getElementById('protocol-badge').textContent = `PROTOCOLO: ${protocol}`;
+      document.getElementById('success-message-text').innerHTML =
+        `Obrigado, <strong class="text-white">${name}</strong>! Recebemos sua inscrição para <strong class="text-studio-lime">${role}</strong>. Nossa direção de arte analisará seu portfólio e entrará em contato pelo e-mail <strong class="text-white">${email}</strong>.`;
+
+      lastSubmittedSummary =
+`CANDIDATURA — TRAÇO FUTURO STUDIO
+Slogan: "Fugindo do óbvio, desenhando o futuro."
+Protocolo: ${protocol}
+Nome: ${name}
+E-mail: ${email}
+WhatsApp: ${phone}
+Vaga: ${role}
+Nível: ${level}
+Pretensão Salarial: ${salary}
+Portfólio: ${portfolio}
+LinkedIn: ${linkedin || 'Não informado'}
+Sobre mim: ${pitch}`;
+
+      applicationForm.classList.add('hidden');
+      successBox.classList.remove('hidden');
+    });
+
+    // Copiar resumo da candidatura (compatível com iFrame / GitHub Pages)
+    document.getElementById('copy-summary-btn').addEventListener('click', () => {
+      const textarea = document.createElement('textarea');
+      textarea.value = lastSubmittedSummary;
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copy-btn-label');
+        label.textContent = 'Resumo Copiado!';
+        setTimeout(() => {
+          label.textContent = 'Copiar Resumo da Candidatura';
+        }, 2500);
+      } catch (err) {
+        console.error('Erro ao copiar texto:', err);
+      }
+      document.body.removeChild(textarea);
+    });
+
+    // Nova candidatura
+    document.getElementById('new-application-btn').addEventListener('click', () => {
+      applicationForm.reset();
+      successBox.classList.add('hidden');
+      applicationForm.classList.remove('hidden');
+    });
+
+    // Inicialização ao carregar a página
+    populateRoleSelect();
+    renderJobs();
+  </script>
+</body>
+</html>
